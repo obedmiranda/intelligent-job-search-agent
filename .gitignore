@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local environment configurations
+.env.*
+!.env.example
+
+# Local candidate data
+data/private/
+
+# Operating system files
+.DS_Store
+Thumbs.db
