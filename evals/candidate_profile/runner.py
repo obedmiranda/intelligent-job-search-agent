@@ -1,36 +1,31 @@
+from pathlib import Path
 import asyncio
 import os
+from pprint import pprint
 
 from dotenv import load_dotenv
 from agent_framework.openai import OpenAIChatClient
 
 from src.job_search_agent.agents.candidate_profile_agent import CandidateProfileAgent
-
-from pathlib import Path
-
 from src.job_search_agent.models.candidate_profile import CandidateProfile
+
+from .evaluators.exact_match import evaluate_list
 
 
 DATASET_PATH = Path(__file__).resolve().parent / "datasets" / "golden"
 
 
 def load_dataset():
-
     cases = []
 
     for folder in sorted(DATASET_PATH.iterdir()):
-
         if not folder.is_dir():
             continue
 
-        cv_text = (folder / "input.txt").read_text(
-            encoding="utf-8"
-        )
+        cv_text = (folder / "input.txt").read_text(encoding="utf-8")
 
         expected = CandidateProfile.model_validate_json(
-            (folder / "expected.json").read_text(
-                encoding="utf-8"
-            )
+            (folder / "expected.json").read_text(encoding="utf-8")
         )
 
         cases.append({
@@ -41,8 +36,8 @@ def load_dataset():
 
     return cases
 
-async def run_evaluation():
 
+async def run_evaluation():
     load_dotenv(".env")
 
     client = OpenAIChatClient(
@@ -54,16 +49,18 @@ async def run_evaluation():
     cases = load_dataset()
 
     for case in cases:
-
         print(f"[RUNNING] {case['case_id']}")
 
-        response = await candidate_agent._agent.run(
-            case["input"]
-        )
+        response = await candidate_agent._agent.run(case["input"])
 
         actual = response.value
-
         case["actual"] = actual
+
+        # Evaluate extracted skills against the ground truth
+        case["skills_evaluation"] = evaluate_list(
+            expected=case["expected"].skills,
+            actual=actual.skills
+        )
 
         print(f"[COMPLETED] {case['case_id']}")
 
@@ -71,9 +68,10 @@ async def run_evaluation():
 
 
 if __name__ == "__main__":
-
     results = asyncio.run(run_evaluation())
 
     print(f"\nExecuted {len(results)} evaluation cases.")
 
-    print(results[0]["actual"].model_dump_json(indent=4))
+    for case in results:
+        print(f"\nCase: {case['case_id']}")
+        pprint(case["skills_evaluation"])
