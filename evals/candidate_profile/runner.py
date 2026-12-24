@@ -1,0 +1,79 @@
+import asyncio
+import os
+
+from dotenv import load_dotenv
+from agent_framework.openai import OpenAIChatClient
+
+from src.job_search_agent.agents.candidate_profile_agent import CandidateProfileAgent
+
+from pathlib import Path
+
+from src.job_search_agent.models.candidate_profile import CandidateProfile
+
+
+DATASET_PATH = Path(__file__).resolve().parent / "datasets" / "golden"
+
+
+def load_dataset():
+
+    cases = []
+
+    for folder in sorted(DATASET_PATH.iterdir()):
+
+        if not folder.is_dir():
+            continue
+
+        cv_text = (folder / "input.txt").read_text(
+            encoding="utf-8"
+        )
+
+        expected = CandidateProfile.model_validate_json(
+            (folder / "expected.json").read_text(
+                encoding="utf-8"
+            )
+        )
+
+        cases.append({
+            "case_id": folder.name,
+            "input": cv_text,
+            "expected": expected
+        })
+
+    return cases
+
+async def run_evaluation():
+
+    load_dotenv(".env")
+
+    client = OpenAIChatClient(
+        model=os.environ["OPENAI_MODEL"]
+    )
+
+    candidate_agent = CandidateProfileAgent(client)
+
+    cases = load_dataset()
+
+    for case in cases:
+
+        print(f"[RUNNING] {case['case_id']}")
+
+        response = await candidate_agent._agent.run(
+            case["input"]
+        )
+
+        actual = response.value
+
+        case["actual"] = actual
+
+        print(f"[COMPLETED] {case['case_id']}")
+
+    return cases
+
+
+if __name__ == "__main__":
+
+    results = asyncio.run(run_evaluation())
+
+    print(f"\nExecuted {len(results)} evaluation cases.")
+
+    print(results[0]["actual"].model_dump_json(indent=4))
