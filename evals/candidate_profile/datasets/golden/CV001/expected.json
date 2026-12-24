@@ -1,0 +1,67 @@
+{
+    "work_experience": [
+        {
+            "job_title": "Software Engineer",
+            "company": "Microsoft",
+            "start_date": {
+                "year": 2020,
+                "month": 1,
+                "day": null
+            },
+            "end_date": {
+                "year": 2024,
+                "month": 3,
+                "day": null
+            },
+            "is_current": false,
+            "responsibilities": [
+                "Developed REST APIs using Python and FastAPI.",
+                "Implemented automated testing pipelines.",
+                "Worked with PostgreSQL and Azure."
+            ],
+            "achievements": [],
+            "technologies": [
+                "Python",
+                "FastAPI",
+                "PostgreSQL",
+                "Azure"
+            ]
+        }
+    ],
+    "skills": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Azure",
+        "Git"
+    ],
+    "education": [
+        {
+            "institution": "University of Costa Rica",
+            "degree": "Bachelor's Degree",
+            "field_of_study": "Computer Science",
+            "start_date": {
+                "year": 2015,
+                "month": null,
+                "day": null
+            },
+            "end_date": {
+                "year": 2019,
+                "month": null,
+                "day": null
+            },
+            "is_completed": null
+        }
+    ],
+    "certifications": [],
+    "languages": [
+        {
+            "name": "English",
+            "proficiency": "Advanced"
+        },
+        {
+            "name": "Spanish",
+            "proficiency": "Native"
+        }
+    ]
+}
