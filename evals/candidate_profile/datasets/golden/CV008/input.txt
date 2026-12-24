@@ -1,0 +1,18 @@
+Amanda Davis
+
+Work Experience:
+
+Automation Engineer at Siemens
+January 2021 - December 2025
+
+Responsibilities:
+Supported the development of automation workflows using UiPath.
+Collaborated with senior engineers on Python integrations.
+Maintained automation documentation.
+
+Achievements:
+Reduced manual processing time by 30%.
+Automated 15 repetitive business processes.
+
+Skills:
+UiPath, Python, Process Automation

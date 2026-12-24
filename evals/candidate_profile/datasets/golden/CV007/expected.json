@@ -1,0 +1,35 @@
+{
+    "work_experience": [
+        {
+            "job_title": "Financial Analyst",
+            "company": "KPMG",
+            "start_date": {
+                "year": 2018,
+                "month": null,
+                "day": null
+            },
+            "end_date": {
+                "year": 2024,
+                "month": null,
+                "day": null
+            },
+            "is_current": false,
+            "responsibilities": [
+                "Prepared financial reports using Microsoft Excel.",
+                "Analyzed financial performance and budgets."
+            ],
+            "achievements": [],
+            "technologies": [
+                "Microsoft Excel"
+            ]
+        }
+    ],
+    "skills": [
+        "Financial Analysis",
+        "Microsoft Excel",
+        "Budgeting"
+    ],
+    "education": [],
+    "certifications": [],
+    "languages": []
+}

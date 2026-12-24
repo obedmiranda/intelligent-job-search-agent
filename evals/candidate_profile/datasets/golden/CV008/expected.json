@@ -1,0 +1,40 @@
+{
+    "work_experience": [
+        {
+            "job_title": "Automation Engineer",
+            "company": "Siemens",
+            "start_date": {
+                "year": 2021,
+                "month": 1,
+                "day": null
+            },
+            "end_date": {
+                "year": 2025,
+                "month": 12,
+                "day": null
+            },
+            "is_current": false,
+            "responsibilities": [
+                "Supported the development of automation workflows using UiPath.",
+                "Collaborated with senior engineers on Python integrations.",
+                "Maintained automation documentation."
+            ],
+            "achievements": [
+                "Reduced manual processing time by 30%.",
+                "Automated 15 repetitive business processes."
+            ],
+            "technologies": [
+                "UiPath",
+                "Python"
+            ]
+        }
+    ],
+    "skills": [
+        "UiPath",
+        "Python",
+        "Process Automation"
+    ],
+    "education": [],
+    "certifications": [],
+    "languages": []
+}

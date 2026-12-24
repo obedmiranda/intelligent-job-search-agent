@@ -1,0 +1,35 @@
+{
+    "work_experience": [
+        {
+            "job_title": "IT Support Specialist",
+            "company": "Dell",
+            "start_date": {
+                "year": 2021,
+                "month": null,
+                "day": null
+            },
+            "end_date": {
+                "year": 2024,
+                "month": null,
+                "day": null
+            },
+            "is_current": false,
+            "responsibilities": [
+                "Provided technical support for Windows systems.",
+                "Resolved hardware and software incidents."
+            ],
+            "achievements": [],
+            "technologies": [
+                "Windows"
+            ]
+        }
+    ],
+    "skills": [
+        "Windows",
+        "Technical Support",
+        "Troubleshooting"
+    ],
+    "education": [],
+    "certifications": [],
+    "languages": []
+}

@@ -1,0 +1,34 @@
+{
+    "work_experience": [
+        {
+            "job_title": "Data Engineer",
+            "company": "Accenture",
+            "start_date": {
+                "year": 2023,
+                "month": 2,
+                "day": null
+            },
+            "end_date": null,
+            "is_current": true,
+            "responsibilities": [
+                "Develops data pipelines using Python and Apache Spark.",
+                "Maintains data warehouses using Snowflake."
+            ],
+            "achievements": [],
+            "technologies": [
+                "Python",
+                "Apache Spark",
+                "Snowflake"
+            ]
+        }
+    ],
+    "skills": [
+        "Python",
+        "Apache Spark",
+        "Snowflake",
+        "SQL"
+    ],
+    "education": [],
+    "certifications": [],
+    "languages": []
+}

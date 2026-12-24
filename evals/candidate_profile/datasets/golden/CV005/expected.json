@@ -1,0 +1,39 @@
+{
+    "work_experience": [],
+    "skills": [
+        "Python",
+        "Statistics"
+    ],
+    "education": [
+        {
+            "institution": "University of Toronto",
+            "degree": "Bachelor's Degree",
+            "field_of_study": "Computer Science",
+            "start_date": {
+                "year": 2016,
+                "month": null,
+                "day": null
+            },
+            "end_date": {
+                "year": 2020,
+                "month": null,
+                "day": null
+            },
+            "is_completed": null
+        },
+        {
+            "institution": "University of British Columbia",
+            "degree": "Master's Degree",
+            "field_of_study": "Data Science",
+            "start_date": {
+                "year": 2024,
+                "month": 9,
+                "day": null
+            },
+            "end_date": null,
+            "is_completed": false
+        }
+    ],
+    "certifications": [],
+    "languages": []
+}

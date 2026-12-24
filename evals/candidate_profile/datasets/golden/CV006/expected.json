@@ -1,0 +1,36 @@
+{
+    "work_experience": [],
+    "skills": [
+        "AWS",
+        "Microsoft Azure",
+        "Cloud Computing"
+    ],
+    "education": [],
+    "certifications": [
+        {
+            "name": "AWS Certified Solutions Architect - Associate",
+            "issuing_organization": "Amazon Web Services",
+            "issue_date": {
+                "year": 2024,
+                "month": 6,
+                "day": null
+            },
+            "expiration_date": {
+                "year": 2027,
+                "month": 6,
+                "day": null
+            }
+        },
+        {
+            "name": "Microsoft Certified: Azure Fundamentals",
+            "issuing_organization": "Microsoft",
+            "issue_date": {
+                "year": 2022,
+                "month": null,
+                "day": null
+            },
+            "expiration_date": null
+        }
+    ],
+    "languages": []
+}

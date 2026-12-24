@@ -1,0 +1,64 @@
+{
+    "work_experience": [
+        {
+            "job_title": "Ingeniero de Software",
+            "company": "Intel",
+            "start_date": {
+                "year": 2020,
+                "month": 3,
+                "day": null
+            },
+            "end_date": {
+                "year": 2024,
+                "month": 8,
+                "day": null
+            },
+            "is_current": false,
+            "responsibilities": [
+                "Desarrolló aplicaciones utilizando Python y Django.",
+                "Administró bases de datos PostgreSQL."
+            ],
+            "achievements": [],
+            "technologies": [
+                "Python",
+                "Django",
+                "PostgreSQL"
+            ]
+        }
+    ],
+    "skills": [
+        "Python",
+        "Django",
+        "PostgreSQL",
+        "Git"
+    ],
+    "education": [
+        {
+            "institution": "Universidad de Costa Rica",
+            "degree": "Bachillerato",
+            "field_of_study": "Ingeniería Informática",
+            "start_date": {
+                "year": 2015,
+                "month": null,
+                "day": null
+            },
+            "end_date": {
+                "year": 2019,
+                "month": null,
+                "day": null
+            },
+            "is_completed": true
+        }
+    ],
+    "certifications": [],
+    "languages": [
+        {
+            "name": "Español",
+            "proficiency": "Nativo"
+        },
+        {
+            "name": "Inglés",
+            "proficiency": "Avanzado"
+        }
+    ]
+}

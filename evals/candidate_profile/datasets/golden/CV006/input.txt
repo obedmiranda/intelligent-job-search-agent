@@ -1,0 +1,15 @@
+Jessica Brown
+
+Certifications:
+
+AWS Certified Solutions Architect - Associate
+Issuing organization: Amazon Web Services
+Issued: June 2024
+Expires: June 2027
+
+Microsoft Certified: Azure Fundamentals
+Issuing organization: Microsoft
+Issued: 2022
+
+Skills:
+AWS, Microsoft Azure, Cloud Computing

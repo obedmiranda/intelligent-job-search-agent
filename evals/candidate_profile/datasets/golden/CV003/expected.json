@@ -1,0 +1,71 @@
+{
+    "work_experience": [
+        {
+            "job_title": "Backend Developer",
+            "company": "Amazon",
+            "start_date": {
+                "year": 2022,
+                "month": 1,
+                "day": null
+            },
+            "end_date": {
+                "year": 2024,
+                "month": 12,
+                "day": null
+            },
+            "is_current": false,
+            "responsibilities": [
+                "Developed REST APIs using Python and FastAPI.",
+                "Managed PostgreSQL databases."
+            ],
+            "achievements": [],
+            "technologies": [
+                "Python",
+                "FastAPI",
+                "PostgreSQL"
+            ]
+        },
+        {
+            "job_title": "Frontend Developer",
+            "company": "IBM",
+            "start_date": {
+                "year": 2019,
+                "month": 3,
+                "day": null
+            },
+            "end_date": {
+                "year": 2021,
+                "month": 12,
+                "day": null
+            },
+            "is_current": false,
+            "responsibilities": [
+                "Developed user interfaces using React and TypeScript.",
+                "Implemented responsive designs using CSS."
+            ],
+            "achievements": [],
+            "technologies": [
+                "React",
+                "TypeScript",
+                "CSS"
+            ]
+        }
+    ],
+    "skills": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "React",
+        "TypeScript",
+        "CSS",
+        "Git"
+    ],
+    "education": [],
+    "certifications": [],
+    "languages": [
+        {
+            "name": "English",
+            "proficiency": "Native"
+        }
+    ]
+}

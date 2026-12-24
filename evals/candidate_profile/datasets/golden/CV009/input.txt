@@ -1,0 +1,22 @@
+Carlos Ramirez
+
+Experiencia laboral:
+
+Ingeniero de Software en Intel
+Marzo 2020 - Agosto 2024
+
+Desarrolló aplicaciones utilizando Python y Django.
+Administró bases de datos PostgreSQL.
+
+Educación:
+Universidad de Costa Rica
+Bachillerato en Ingeniería Informática
+2015 - 2019
+Graduado.
+
+Habilidades:
+Python, Django, PostgreSQL, Git
+
+Idiomas:
+Español - Nativo
+Inglés - Avanzado

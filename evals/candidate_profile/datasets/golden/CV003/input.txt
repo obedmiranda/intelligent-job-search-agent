@@ -1,0 +1,21 @@
+Michael Anderson
+
+Work Experience:
+
+Backend Developer at Amazon
+January 2022 - December 2024
+
+Developed REST APIs using Python and FastAPI.
+Managed PostgreSQL databases.
+
+Frontend Developer at IBM
+March 2019 - December 2021
+
+Developed user interfaces using React and TypeScript.
+Implemented responsive designs using CSS.
+
+Skills:
+Python, FastAPI, PostgreSQL, React, TypeScript, CSS, Git
+
+Languages:
+English - Native

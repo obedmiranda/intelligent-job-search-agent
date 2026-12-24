@@ -1,0 +1,11 @@
+Emily Carter
+
+Work Experience:
+Data Engineer at Accenture
+February 2023 - Present
+
+Develops data pipelines using Python and Apache Spark.
+Maintains data warehouses using Snowflake.
+
+Skills:
+Python, Apache Spark, Snowflake, SQL
