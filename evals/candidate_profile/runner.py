@@ -10,6 +10,10 @@ from src.job_search_agent.agents.candidate_profile_agent import CandidateProfile
 from src.job_search_agent.models.candidate_profile import CandidateProfile
 
 from .evaluators.exact_match import evaluate_list
+from .evaluators.semantic_similarity import (
+    create_similarity_evaluator,
+    evaluate_work_experiences
+)
 
 
 DATASET_PATH = Path(__file__).resolve().parent / "datasets" / "golden"
@@ -46,6 +50,8 @@ async def run_evaluation():
 
     candidate_agent = CandidateProfileAgent(client)
 
+    similarity_evaluator = create_similarity_evaluator()
+
     cases = load_dataset()
 
     for case in cases:
@@ -62,6 +68,13 @@ async def run_evaluation():
             actual=actual.skills
         )
 
+        # Evaluate semantic preservation of work experiences
+        case["work_experience_evaluation"] = evaluate_work_experiences(
+            expected=case["expected"].work_experience,
+            actual=actual.work_experience,
+            evaluator=similarity_evaluator
+        )
+
         print(f"[COMPLETED] {case['case_id']}")
 
     return cases
@@ -74,4 +87,9 @@ if __name__ == "__main__":
 
     for case in results:
         print(f"\nCase: {case['case_id']}")
+
+        print("\nSkills Evaluation:")
         pprint(case["skills_evaluation"])
+
+        print("\nWork Experience Evaluation:")
+        pprint(case["work_experience_evaluation"])
