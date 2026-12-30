@@ -1,3 +1,4 @@
+
 # Intelligent Job Search Agent
 
 An AI-powered job search agent designed to discover, evaluate, and recommend relevant LinkedIn job opportunities based on candidate profiles, career preferences, and semantic role matching.
@@ -47,7 +48,7 @@ The proposed scoring engine combines LLM-based semantic evaluation with determin
 
 ## Agentic Architecture
 
-The system is designed around three specialized agents:
+The system is designed around three specialized agents.
 
 ### Candidate Profile Agent
 
@@ -63,6 +64,8 @@ The agent follows a strict, evidence-based extraction approach that prioritizes 
 
 Structured outputs are validated against Pydantic domain models.
 
+The agent is supported by a dedicated evaluation infrastructure that combines deterministic evaluation and LLM-based semantic assessment.
+
 ### Job Search Agent
 
 Designed to coordinate the job search process, including:
@@ -74,7 +77,7 @@ Designed to coordinate the job search process, including:
 - Search quality evaluation.
 - Adaptive search strategy refinement.
 
-The agent operates within explicit workflow constraints to maintain controlled and predictable execution.
+The agent is designed to operate within explicit workflow constraints to maintain controlled and predictable execution.
 
 ### Job Matching Agent
 
@@ -133,7 +136,7 @@ LLMs are used for tasks requiring semantic understanding and reasoning, while de
 
 The system integrates with SerpAPI to discover and retrieve LinkedIn job postings.
 
-The integration includes:
+The implemented integration includes:
 
 - Job search.
 - Job posting retrieval.
@@ -150,11 +153,16 @@ The system adopts an Evaluation-Driven Development (EDD) approach to systematica
 
 Evaluation is treated as a core engineering discipline rather than a final validation activity.
 
+The evaluation architecture combines custom deterministic evaluators with standardized evaluation components provided by the Azure AI Evaluation SDK.
+
+This hybrid approach enables the system to apply deterministic evaluation where objective comparisons are possible and LLM-based evaluation where semantic understanding is required.
+
 The evaluation strategy is designed to support:
 
 - Evaluation criteria definition.
 - Failure mode identification.
 - Golden dataset development.
+- Ground truth definition.
 - Deterministic evaluation.
 - Semantic similarity evaluation.
 - Factual consistency evaluation.
@@ -166,7 +174,7 @@ The evaluation strategy is designed to support:
 
 ### Evaluation Criteria
 
-The Candidate Profile Agent is evaluated against the following quality criteria:
+The evaluation strategy for the Candidate Profile Agent defines the following quality criteria:
 
 - **Schema Validity:** Compliance with structured output contracts.
 - **Extraction Accuracy:** Correctness of extracted professional information.
@@ -178,9 +186,13 @@ The Candidate Profile Agent is evaluated against the following quality criteria:
 
 The evaluation strategy prioritizes factual accuracy and minimizes unsupported information extraction.
 
+The current implementation provides structured output validation, deterministic skill extraction evaluation, and semantic preservation evaluation for professional responsibilities and achievements.
+
+The remaining criteria require additional evaluation coverage.
+
 ### Golden Dataset
 
-The evaluation infrastructure includes a golden dataset containing synthetic resumes and corresponding expected structured outputs.
+The evaluation infrastructure includes a golden dataset containing 10 synthetic resumes and corresponding expected structured outputs.
 
 The dataset covers scenarios such as:
 
@@ -195,7 +207,11 @@ The dataset covers scenarios such as:
 - Multilingual resumes.
 - Prompt injection attempts.
 
-Expected outputs provide reference data for systematic evaluation and error analysis.
+Expected outputs serve as ground truth for systematic evaluation and error analysis.
+
+Synthetic resumes enable controlled evaluation scenarios without requiring real candidate information.
+
+The presence of a scenario in the golden dataset does not imply that all associated failure modes are currently covered by implemented evaluators.
 
 ### Deterministic Evaluation
 
@@ -203,7 +219,7 @@ The implemented exact-match evaluator compares extracted information against ref
 
 It identifies:
 
-- **True Positives:** Correctly extracted items.
+- **True Positives:** Extracted items that match the reference data.
 - **False Positives:** Extracted items not present in the reference data.
 - **False Negatives:** Expected items not extracted by the agent.
 
@@ -215,11 +231,46 @@ The evaluator calculates:
 
 The evaluator is independent of the underlying LLM, agentic framework, and dataset, allowing it to be reused across different evaluation scenarios.
 
+The current implementation applies exact-match evaluation to extracted professional skills.
+
+Undefined metrics resulting from empty inputs are represented explicitly rather than being assigned arbitrary scores.
+
+### Semantic Similarity Evaluation
+
+The system integrates the Azure AI Evaluation SDK to assess semantic preservation in extracted professional information.
+
+The evaluation combines deterministic matching with LLM-as-a-Judge evaluation using Microsoft's SimilarityEvaluator.
+
+Work experiences are matched using company names and job titles before evaluating their responsibilities and achievements independently.
+
+This approach helps preserve the association between professional information and its corresponding employment experience, reducing the risk of overlooking incorrectly attributed responsibilities or achievements.
+
+The implementation includes:
+
+- Shared LLM evaluation model configuration.
+- Deterministic work experience matching.
+- Microsoft SimilarityEvaluator integration.
+- Independent evaluation of responsibilities and achievements.
+- Semantic similarity scores on a scale from 1 to 5.
+- Configurable evaluation thresholds.
+- Evaluation pass/fail indicators.
+- LLM-generated evaluation reasoning.
+
+The evaluator compares extracted professional information against the corresponding ground truth.
+
+Responsibilities and achievements are evaluated as separate text groups within each matched employment experience.
+
+The current similarity threshold is provisionally set to 3 and has not yet been calibrated against domain-specific quality requirements.
+
+Semantic similarity does not independently guarantee factual consistency or detect all unsupported information. Source-based factual consistency evaluation is intended to complement semantic similarity assessment.
+
 ### Initial Evaluation Baseline
 
-The Candidate Profile Agent has been evaluated using deterministic exact-match evaluation for skill extraction.
+The Candidate Profile Agent has been evaluated using deterministic exact-match evaluation and LLM-based semantic similarity evaluation across a golden dataset of 10 synthetic resumes.
 
-The initial evaluation produced the following results:
+#### Skill Extraction
+
+The latest integrated evaluation run produced the following results:
 
 - Evaluation cases: 10
 - True positives: 36
@@ -229,30 +280,87 @@ The initial evaluation produced the following results:
 - Recall: 100%
 - F1 Score: 100%
 
-The deterministic evaluator was also manually validated against seven test scenarios, including partial matches, perfect matches, missing information, empty inputs, and duplicate items.
+The deterministic evaluator was also manually validated against seven test scenarios:
 
-These preliminary results are limited to skill extraction on the current synthetic golden dataset and a single evaluation run. They do not represent the overall accuracy, generalization capability, or production readiness of the system.
+- Partial matches.
+- Perfect matches.
+- No matching items.
+- Empty extracted information.
+- Empty reference information.
+- Empty reference and extracted information.
+- Duplicate items.
+
+#### Semantic Preservation
+
+The semantic similarity evaluation produced the following results:
+
+- Matched work experiences: 9
+- Responsibility comparisons: 9
+- Achievement comparisons: 1
+- Total semantic comparisons: 10
+- Average responsibility similarity score: 5.0/5.0
+- Average achievement similarity score: 5.0/5.0
+- Overall average similarity score: 5.0/5.0
+- Passed similarity evaluations: 10/10
+- Evaluation threshold: 3/5
+
+All executed semantic comparisons received the maximum similarity score in the latest integrated evaluation run.
+
+These baseline statistics summarize the observed evaluation results. Automated dataset-level metric aggregation is not yet implemented.
+
+#### Evaluation Limitations
+
+These preliminary results are limited to the current synthetic golden dataset and evaluated fields.
+
+The current implementation has the following limitations:
+
+- Exact-match evaluation currently focuses on skill extraction.
+- Work experience matching relies on exact company and job title comparisons.
+- Repeated employment experiences with identical company names and job titles are not distinguished using employment dates.
+- Unmatched work experiences are not yet evaluated.
+- Empty responsibility or achievement lists are excluded from semantic similarity evaluation.
+- Excluded fields are not counted as successful evaluations.
+- Semantic similarity evaluates grouped responsibilities and achievements rather than individual factual claims.
+- Semantic similarity does not guarantee factual consistency.
+- Evaluation thresholds have not been calibrated against domain-specific quality requirements.
+- Dedicated missing data and instruction adherence evaluations are not yet implemented.
+- Generalization to unseen resumes has not been established.
+- Statistical reliability across repeated evaluation runs has not been established.
+
+The current baseline does not represent the overall accuracy, generalization capability, or production readiness of the system.
 
 ### Evaluation Infrastructure
 
 The evaluation infrastructure currently includes:
 
-- Golden dataset management.
+- Golden dataset loading and management.
 - Reference output validation.
 - Agent execution.
+- Shared LLM evaluation model configuration.
 - Deterministic exact-match evaluation.
+- Deterministic work experience matching.
+- LLM-based semantic similarity evaluation.
+- Azure AI Evaluation SDK integration.
 - Per-case metric calculation.
+- Evaluation threshold configuration.
 - Detailed evaluation results for error analysis.
+
+The evaluation runner initializes and reuses the semantic similarity evaluator throughout the dataset execution.
+
+Evaluation components are separated from the application runtime, allowing agent behavior to be assessed independently of the operational job search workflow.
 
 Additional evaluation capabilities are designed to support:
 
+- Source-based factual consistency verification.
+- Missing data validation.
+- Instruction adherence evaluation.
+- Expanded structured field evaluation.
 - Dataset-level metric aggregation.
 - Micro-averaging and macro-averaging.
-- Semantic similarity measurements.
-- Factual consistency verification.
-- Missing data validation.
+- Evaluation threshold calibration.
 - Prompt and model regression evaluation.
 - Automated quality gates.
+- End-to-end agentic workflow evaluation.
 - CI/CD integration.
 
 ## Security and Reliability
@@ -267,13 +375,18 @@ The system is designed around the following security and reliability principles:
 - Apply deterministic execution constraints to agentic workflows.
 - Maintain explainability through evidence-based reasoning.
 - Evaluate agent behavior against representative failure scenarios.
+- Use synthetic candidate information for evaluation datasets.
+- Keep API credentials and sensitive configuration outside version control.
+
+The current LLM-based extraction and evaluation components use externally hosted models. Handling real candidate information requires appropriate privacy, data retention, and access control measures.
 
 ## Technology Stack
 
 - **Python:** Core application development.
 - **Pydantic:** Domain modeling, data validation, and structured output schemas.
 - **Microsoft Agent Framework:** Agent development and planned workflow orchestration.
-- **OpenAI:** LLM-powered information extraction and semantic reasoning.
+- **OpenAI:** LLM-powered information extraction, semantic reasoning, and LLM-based evaluation.
+- **Azure AI Evaluation SDK:** Semantic similarity assessment, LLM-as-a-Judge evaluation, and quality metrics.
 - **SerpAPI:** LinkedIn job discovery and job posting enrichment.
 - **Python Dotenv:** Environment configuration management.
 - **Microsoft Foundry:** Planned cloud deployment and agent hosting platform.
@@ -289,8 +402,12 @@ The application is organized into modular components with clearly defined respon
 - `src/job_search_agent/mappers/`: External data transformation and domain model mapping.
 - `src/job_search_agent/tools/`: Agent-accessible tool definitions.
 - `evals/`: AI evaluation infrastructure.
+- `evals/model_config.py`: Shared LLM configuration for evaluation components.
 - `evals/candidate_profile/datasets/`: Candidate profile evaluation datasets.
+- `evals/candidate_profile/datasets/golden/`: Synthetic resumes and corresponding ground truth.
 - `evals/candidate_profile/evaluators/`: Evaluation methods and quality assessment components.
+- `evals/candidate_profile/evaluators/exact_match.py`: Custom deterministic exact-match evaluator.
+- `evals/candidate_profile/evaluators/semantic_similarity.py`: Deterministic work experience matching and semantic similarity evaluation.
 - `evals/candidate_profile/runner.py`: Candidate Profile Agent evaluation runner.
 - `tests/`: Application testing infrastructure.
 
@@ -298,7 +415,7 @@ The application is organized into modular components with clearly defined respon
 
 ### Prerequisites
 
-- Python 3.13+
+- Python 3.13
 - Git
 - OpenAI API key
 - SerpAPI API key
@@ -350,6 +467,10 @@ OPENAI_MODEL=gpt-4.1-mini
 SERPAPI_API_KEY=your_serpapi_api_key
 ```
 
+The current evaluation configuration uses the same OpenAI model configuration as the application agent.
+
+The Azure AI Evaluation SDK is configured to use OpenAI directly for local semantic similarity evaluation. An Azure subscription or Azure-hosted model is not required for the current evaluation implementation.
+
 Do not commit API keys or other sensitive configuration values to version control.
 
 ## Running Evaluations
@@ -366,9 +487,36 @@ The evaluation runner:
 
 1. Loads the golden dataset.
 2. Validates the expected structured outputs.
-3. Executes the Candidate Profile Agent against each resume.
-4. Compares extracted skills against the reference data.
-5. Calculates deterministic evaluation metrics.
-6. Reports individual evaluation results.
+3. Initializes the Candidate Profile Agent.
+4. Initializes the semantic similarity evaluator using the shared LLM configuration.
+5. Executes the agent against each resume.
+6. Compares extracted skills against the reference data.
+7. Calculates deterministic evaluation metrics.
+8. Matches corresponding work experiences.
+9. Evaluates the semantic similarity of responsibilities and achievements.
+10. Reports individual evaluation results.
 
-The current evaluation output includes precision, recall, F1 score, true positives, false positives, and false negatives for each evaluation case.
+### Evaluation Output
+
+The current evaluation output includes:
+
+- Evaluation case identifiers.
+- True positives.
+- False positives.
+- False negatives.
+- Precision.
+- Recall.
+- F1 Score.
+- Matched company names and job titles.
+- Responsibility similarity scores.
+- Achievement similarity scores.
+- Evaluation pass/fail indicators.
+- LLM-generated evaluation reasoning.
+
+Fields that cannot be evaluated by the current semantic similarity implementation are represented as unevaluated rather than successful comparisons.
+
+The evaluation runner currently executes sequentially and reports individual results to the terminal.
+
+LLM-based evaluations require additional model inference calls and may incur API usage costs.
+
+Evaluation results may vary across executions due to the probabilistic nature of LLM-based extraction and evaluation.
