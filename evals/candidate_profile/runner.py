@@ -15,6 +15,11 @@ from .evaluators.semantic_similarity import (
     evaluate_work_experiences
 )
 
+from .evaluators.factual_consistency import (
+    create_factual_consistency_evaluator,
+    evaluate_factual_consistency
+    
+    )
 
 DATASET_PATH = Path(__file__).resolve().parent / "datasets" / "golden"
 
@@ -51,7 +56,7 @@ async def run_evaluation():
     candidate_agent = CandidateProfileAgent(client)
 
     similarity_evaluator = create_similarity_evaluator()
-
+    factual_consistency_evaluator = create_factual_consistency_evaluator()
     cases = load_dataset()
 
     for case in cases:
@@ -75,6 +80,12 @@ async def run_evaluation():
             evaluator=similarity_evaluator
         )
 
+        case["factual_consistency_evaluation"] = evaluate_factual_consistency(
+            actual=case["actual"],
+            cv_text=case["input"],
+            evaluator=factual_consistency_evaluator
+        )
+
         print(f"[COMPLETED] {case['case_id']}")
 
     return cases
@@ -93,3 +104,6 @@ if __name__ == "__main__":
 
         print("\nWork Experience Evaluation:")
         pprint(case["work_experience_evaluation"])
+
+        print("\nFactual Consistency Evaluation:")
+        pprint(case["factual_consistency_evaluation"])
