@@ -1,6 +1,6 @@
-from agent_framework import Agent
+from agent_framework import Agent 
 from agent_framework.openai import OpenAIChatClient
-
+from ..tools.job_discovery_tools import JobDiscoveryTools
 from ..models.search_strategy import SearchStrategy
 
 
@@ -9,7 +9,7 @@ from ..models.search_strategy import SearchStrategy
 # JobMatchingAgent evaluates candidate compatibility with those opportunities.
 class JobSearchAgent:
 
-    def __init__(self, client: OpenAIChatClient) -> None:
+    def __init__(self, client: OpenAIChatClient,discovery_tools: JobDiscoveryTools) -> None:
 
         self._agent = Agent(
             client=client,
@@ -126,5 +126,6 @@ class JobSearchAgent:
             """,
             default_options={
                 "response_format": SearchStrategy
-            }
+            },
+            tools=[discovery_tools.discover_jobs],
         )
